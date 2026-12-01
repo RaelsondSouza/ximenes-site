@@ -408,11 +408,11 @@ h3 {
   margin-top: -1px;
   color: var(--white);
   background:
+    linear-gradient(to bottom, #082535 0%, rgb(8 37 53 / 58%) 80px, transparent 190px),
     linear-gradient(90deg, rgb(6 25 39 / 96%), rgb(6 25 39 / 83%)),
     url("../images/authority-bg.png") center / cover no-repeat;
 }
 
-.authority::before,
 .authority::after {
   position: absolute;
   z-index: 0;
@@ -420,18 +420,6 @@ h3 {
   height: 190px;
   content: "";
   pointer-events: none;
-}
-
-.authority::before {
-  background: linear-gradient(
-    108deg,
-    var(--navy-900) 0%,
-    var(--navy-900) 34%,
-    var(--navy-850) 73%,
-    #0b3042 100%
-  );
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 82%) 28%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 82%) 28%, transparent 100%);
 }
 
 .authority::after {
