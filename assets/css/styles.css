@@ -464,6 +464,296 @@ h3 {
   color: #b9cad6;
 }
 
+
+/* Mapa de atuação */
+.coverage {
+  background:
+    radial-gradient(circle at 14% 18%, rgb(39 180 232 / 12%), transparent 26rem),
+    linear-gradient(180deg, #eef8fb 0%, var(--ice-100) 100%);
+}
+
+.coverage__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(520px, 1.22fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 100px);
+}
+
+.coverage__content {
+  max-width: 480px;
+}
+
+.coverage__content .section-description {
+  max-width: 46ch;
+  color: var(--muted);
+}
+
+.coverage__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 34px;
+  padding: 18px 20px;
+  border: 1px solid rgb(39 180 232 / 24%);
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 72%);
+}
+
+.coverage__notice p {
+  margin: 0;
+  color: #526878;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.coverage__notice-dot {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--cyan-500);
+  box-shadow: 0 0 0 5px rgb(39 180 232 / 12%);
+}
+
+.coverage-map {
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgb(99 210 243 / 18%);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(rgb(99 210 243 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(99 210 243 / 5%) 1px, transparent 1px),
+    var(--navy-900);
+  background-size: 42px 42px;
+  box-shadow: 0 30px 70px rgb(6 25 39 / 18%);
+  color: var(--white);
+}
+
+.coverage-map__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 4px;
+}
+
+.coverage-map__heading div > span,
+.coverage-map__heading strong {
+  display: block;
+}
+
+.coverage-map__heading div > span {
+  margin-bottom: 2px;
+  color: var(--cyan-300);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.coverage-map__heading strong {
+  font-size: 1.18rem;
+}
+
+.coverage-map__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  color: #9fb7c5;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.coverage-map__legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan-300);
+  box-shadow: 0 0 0 4px rgb(99 210 243 / 14%);
+}
+
+.coverage-map__canvas {
+  position: relative;
+  width: min(100%, 570px);
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+
+.coverage-map__shape {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 20px 30px rgb(0 0 0 / 22%));
+}
+
+.coverage-map__country {
+  stroke: rgb(99 210 243 / 76%);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.coverage-map__glow {
+  transform-origin: center;
+  animation: map-breathe 5.5s ease-in-out infinite;
+}
+
+.coverage-map__route {
+  fill: none;
+  stroke: rgb(99 210 243 / 28%);
+  stroke-width: 1.5;
+  stroke-dasharray: 0.018 0.022;
+  vector-effect: non-scaling-stroke;
+  animation: map-route 14s linear infinite;
+}
+
+.coverage-map__marker {
+  position: absolute;
+  z-index: 2;
+  top: var(--y);
+  left: var(--x);
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 3px solid var(--navy-900);
+  border-radius: 50%;
+  background: var(--cyan-300);
+  box-shadow: 0 0 0 1px rgb(99 210 243 / 70%);
+  cursor: help;
+  transform: translate(-50%, -50%);
+}
+
+.coverage-map__marker::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid rgb(99 210 243 / 64%);
+  border-radius: inherit;
+  animation: map-marker-pulse 2.4s ease-out infinite;
+}
+
+.coverage-map__marker::after {
+  content: attr(data-city);
+  position: absolute;
+  z-index: 4;
+  bottom: calc(100% + 13px);
+  left: 50%;
+  min-width: max-content;
+  padding: 8px 11px;
+  border: 1px solid rgb(99 210 243 / 25%);
+  border-radius: 8px;
+  background: #04121d;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 28%);
+  color: var(--white);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 5px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.coverage-map__marker:hover,
+.coverage-map__marker:focus-visible {
+  z-index: 5;
+  background: var(--white);
+}
+
+.coverage-map__marker:hover::after,
+.coverage-map__marker:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.coverage-map__instruction {
+  margin: -4px 0 0;
+  color: #8ea8b8;
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+@keyframes map-marker-pulse {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.6);
+  }
+
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes map-breathe {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes map-route {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@media (max-width: 1050px) {
+  .coverage__layout {
+    grid-template-columns: minmax(0, 0.72fr) minmax(460px, 1.28fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .coverage__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .coverage__content {
+    max-width: 650px;
+  }
+
+  .coverage-map {
+    width: min(100%, 720px);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .coverage-map {
+    padding: 20px 14px 16px;
+    border-radius: 20px;
+  }
+
+  .coverage-map__heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding-inline: 6px;
+  }
+
+  .coverage-map__legend {
+    padding-top: 0;
+  }
+
+  .coverage-map__marker {
+    width: 12px;
+    height: 12px;
+    border-width: 2px;
+  }
+
+  .coverage-map__marker::after {
+    font-size: 0.68rem;
+  }
+}
+
 /* Serviços ANATEL */
 .services {
   background: var(--ice-100);
