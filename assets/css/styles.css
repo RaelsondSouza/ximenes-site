@@ -597,13 +597,16 @@ h3 {
   animation: map-breathe 5.5s ease-in-out infinite;
 }
 
-.coverage-map__route {
+.coverage-map__orbit {
   fill: none;
-  stroke: rgb(99 210 243 / 28%);
-  stroke-width: 1.5;
-  stroke-dasharray: 0.018 0.022;
+  stroke: rgb(99 210 243 / 36%);
+  stroke-width: 1.4;
+  stroke-dasharray: 0.014 0.018;
+  transform: scale(1.055);
+  transform-box: fill-box;
+  transform-origin: center;
   vector-effect: non-scaling-stroke;
-  animation: map-route 14s linear infinite;
+  animation: map-outline 16s linear infinite;
 }
 
 .coverage-map__marker {
@@ -758,7 +761,7 @@ h3 {
   }
 }
 
-@keyframes map-route {
+@keyframes map-outline {
   to {
     stroke-dashoffset: -1;
   }
@@ -1576,3 +1579,4 @@ h3 {
     transform: none;
   }
 }
+
