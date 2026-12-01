@@ -1,0 +1,17 @@
+# Servidor e inicializacao usados somente no computador local
+server.js
+start-site.cmd
+.htaccess
+
+# Imagem-fonte que nao e carregada pelo site publicado
+assets/images/hero-main.png
+
+# Perfis e arquivos temporarios de navegadores
+edge-review-profile*/
+*-review.png
+
+# Arquivos do sistema e do editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
