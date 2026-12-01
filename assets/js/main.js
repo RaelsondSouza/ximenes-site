@@ -61,6 +61,14 @@ if (reducedMotion || !("IntersectionObserver" in window)) {
   revealItems.forEach((item) => observer.observe(item));
 }
 
+// O contorno pontilhado reutiliza a silhueta do Brasil com uma leve expansão.
+const mapCountry = document.querySelector(".coverage-map__country");
+const mapOrbit = document.querySelector(".coverage-map__orbit");
+
+if (mapCountry && mapOrbit) {
+  mapOrbit.setAttribute("d", mapCountry.getAttribute("d") || "");
+}
+
 // O formulário não armazena dados: ele apenas prepara uma conversa no WhatsApp.
 contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -92,3 +100,4 @@ contactForm?.addEventListener("submit", (event) => {
 document.querySelectorAll("[data-current-year]").forEach((item) => {
   item.textContent = String(new Date().getFullYear());
 });
+
