@@ -622,6 +622,66 @@ h3 {
   transform: translate(-50%, -50%);
 }
 
+.coverage-map__marker--1 {
+  --x: 37.84%;
+  --y: 26.43%;
+}
+
+.coverage-map__marker--2 {
+  --x: 30.01%;
+  --y: 38.11%;
+}
+
+.coverage-map__marker--3 {
+  --x: 45.76%;
+  --y: 52.28%;
+}
+
+.coverage-map__marker--4 {
+  --x: 62.36%;
+  --y: 52.67%;
+}
+
+.coverage-map__marker--5 {
+  --x: 59.59%;
+  --y: 54.51%;
+}
+
+.coverage-map__marker--6 {
+  --x: 70.31%;
+  --y: 61.22%;
+}
+
+.coverage-map__marker--7 {
+  --x: 64.88%;
+  --y: 68.74%;
+}
+
+.coverage-map__marker--8 {
+  --x: 71.87%;
+  --y: 67.42%;
+}
+
+.coverage-map__marker--9 {
+  --x: 81.30%;
+  --y: 46.83%;
+}
+
+.coverage-map__marker--10 {
+  --x: 88.61%;
+  --y: 36.64%;
+}
+
+.coverage-map__marker--11 {
+  --x: 81.22%;
+  --y: 27.70%;
+}
+
+.coverage-map__marker--12 {
+  --x: 59.55%;
+  --y: 72.64%;
+}
+
 .coverage-map__marker::before {
   content: "";
   position: absolute;
