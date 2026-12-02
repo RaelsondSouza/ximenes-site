@@ -592,6 +592,18 @@ h3 {
   vector-effect: non-scaling-stroke;
 }
 
+.coverage-map__states {
+  fill: none;
+  stroke: rgb(99 210 243 / 42%);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 0.85;
+}
+
+.coverage-map__states path {
+  vector-effect: non-scaling-stroke;
+}
+
 .coverage-map__glow {
   transform-origin: center;
   animation: map-breathe 5.5s ease-in-out infinite;
