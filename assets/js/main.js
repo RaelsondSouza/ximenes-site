@@ -2,7 +2,7 @@
 
 document.documentElement.classList.add("js");
 
-// A segunda proposta usa a mesma base de conte�do para facilitar a manuten��o.
+// A segunda proposta usa a mesma base de conteúdo para facilitar a manutenção.
 const selectedTheme = new URLSearchParams(window.location.search).get("tema");
 if (selectedTheme === "editorial") {
   document.body.classList.add("theme-editorial");
@@ -70,20 +70,20 @@ if (mapCountry && mapOrbit) {
   mapOrbit.setAttribute("d", mapCountry.getAttribute("d") || "");
 }
 
-// Troque somente as cidades abaixo quando a rela��o oficial chegar.
+// Troque somente as cidades abaixo quando a relação oficial chegar.
 const coverageByState = {
   AM: { name: "Amazonas", cities: ["Manaus"] },
   BA: { name: "Bahia", cities: ["Salvador"] },
-  CE: { name: "Cear�", cities: ["Fortaleza"] },
-  DF: { name: "Distrito Federal", cities: ["Bras�lia"] },
-  GO: { name: "Goi�s", cities: ["Goi�nia"] },
+  CE: { name: "Ceará", cities: ["Fortaleza"] },
+  DF: { name: "Distrito Federal", cities: ["Brasília"] },
+  GO: { name: "Goiás", cities: ["Goiânia"] },
   MG: { name: "Minas Gerais", cities: ["Belo Horizonte"] },
-  MT: { name: "Mato Grosso", cities: ["Cuiab�"] },
+  MT: { name: "Mato Grosso", cities: ["Cuiabá"] },
   PE: { name: "Pernambuco", cities: ["Recife"] },
-  PR: { name: "Paran�", cities: ["Curitiba"] },
+  PR: { name: "Paraná", cities: ["Curitiba"] },
   RJ: { name: "Rio de Janeiro", cities: ["Rio de Janeiro"] },
-  RO: { name: "Rond�nia", cities: ["Porto Velho"] },
-  SP: { name: "S�o Paulo", cities: ["S�o Paulo"] }
+  RO: { name: "Rondônia", cities: ["Porto Velho"] },
+  SP: { name: "São Paulo", cities: ["São Paulo"] }
 };
 
 const statePaths = document.querySelectorAll(".coverage-map__states [data-state]");
@@ -136,4 +136,3 @@ selectState("DF");
 document.querySelectorAll("[data-current-year]").forEach((item) => {
   item.textContent = String(new Date().getFullYear());
 });
-
