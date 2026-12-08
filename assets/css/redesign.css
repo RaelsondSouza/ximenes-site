@@ -407,9 +407,117 @@ body {
   overflow: visible;
 }
 
+.coverage-map__viewport {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at center, color-mix(in srgb, var(--accent) 9%, transparent), transparent 64%),
+    var(--surface);
+  aspect-ratio: 1;
+  touch-action: none;
+}
+
+.coverage-map__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  cursor: zoom-in;
+  transition: transform 180ms ease;
+  user-select: none;
+  will-change: transform;
+}
+
+.coverage-map__viewport.is-zoomed .coverage-map__stage {
+  cursor: grab;
+}
+
+.coverage-map__viewport.is-dragging .coverage-map__stage {
+  cursor: grabbing;
+  transition: none;
+}
+
 .coverage-map__shape {
   width: 100%;
+  height: 100%;
   min-width: 0;
+}
+
+.coverage-map__zoom {
+  position: absolute;
+  z-index: 5;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid rgb(255 255 255 / 78%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 12px 28px rgb(6 25 39 / 16%);
+  backdrop-filter: blur(10px);
+}
+
+.coverage-map__zoom button {
+  display: grid;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 9px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--navy-900);
+  background: var(--white);
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.coverage-map__zoom button:hover,
+.coverage-map__zoom button:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, white);
+  transform: translateY(-1px);
+}
+
+.coverage-map__zoom button:disabled {
+  cursor: not-allowed;
+  opacity: .4;
+  transform: none;
+}
+
+.coverage-map__zoom span {
+  min-width: 52px;
+  color: var(--navy-800);
+  font-size: .75rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.coverage-map__zoom .coverage-map__zoom-reset {
+  width: auto;
+  padding-inline: 12px;
+  font-size: .72rem;
+}
+
+.coverage-map__zoom-hint {
+  position: absolute;
+  z-index: 4;
+  bottom: 17px;
+  left: 16px;
+  max-width: 180px;
+  margin: 0;
+  color: #536b79;
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1.35;
+  pointer-events: none;
 }
 
 .coverage-map__country {
@@ -663,8 +771,16 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .coverage-map__viewport {
+    width: 100%;
+  }
+
   .coverage-map__details {
     min-height: 0;
+  }
+
+  .coverage-map__zoom-hint {
+    display: none;
   }
 }
 
