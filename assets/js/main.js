@@ -89,6 +89,8 @@ const coverageByState = {
 const statePaths = document.querySelectorAll(".coverage-map__states [data-state]");
 const stateTitle = document.querySelector("[data-map-state]");
 const cityList = document.querySelector("[data-map-cities]");
+const stateDotsLayer = document.querySelector(".coverage-map__state-dots");
+const svgNamespace = "http://www.w3.org/2000/svg";
 
 const selectState = (stateCode) => {
   const coverage = coverageByState[stateCode];
@@ -122,6 +124,17 @@ statePaths.forEach((path) => {
   path.setAttribute("tabindex", "0");
   path.setAttribute("aria-label", `${coverage.name}: ver cidades atendidas`);
   path.setAttribute("aria-pressed", "false");
+
+  if (stateDotsLayer) {
+    const bounds = path.getBBox();
+    const dot = document.createElementNS(svgNamespace, "circle");
+    dot.classList.add("coverage-map__state-dot");
+    dot.setAttribute("data-state-dot", stateCode);
+    dot.setAttribute("cx", String(bounds.x + bounds.width / 2));
+    dot.setAttribute("cy", String(bounds.y + bounds.height / 2));
+    dot.setAttribute("r", stateCode === "DF" ? "3.2" : "4.6");
+    stateDotsLayer.append(dot);
+  }
 
   path.addEventListener("click", (event) => {
     selectState(stateCode);
