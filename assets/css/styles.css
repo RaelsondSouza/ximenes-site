@@ -1,6 +1,6 @@
 /* ==========================================================
-   XIMENES - ESTILOS GERAIS
-   Estrutura: base, componentes, se��es, anima��es e responsivo.
+   XIMENES — ESTILOS GERAIS
+   Estrutura: base, componentes, seções, animações e responsivo.
    ========================================================== */
 
 :root {
@@ -176,7 +176,7 @@ h3 {
   transform: translateY(0);
 }
 
-/* Bot�es */
+/* Botões */
 .button {
   display: inline-flex;
   min-height: 60px;
@@ -240,7 +240,7 @@ h3 {
   line-height: 1;
 }
 
-/* Cabe�alho */
+/* Cabeçalho */
 .site-header {
   position: absolute;
   z-index: 50;
@@ -317,13 +317,15 @@ h3 {
   transition: transform var(--transition), opacity var(--transition);
 }
 
-/* Hero - medidas baseadas no frame 1530 � 900 do Figma */
+/* Hero — medidas baseadas no frame 1530 × 900 do Figma */
 .hero {
   position: relative;
   min-height: 900px;
   overflow: hidden;
   color: var(--white);
-  background: linear-gradient(108deg, var(--navy-900) 0%, var(--navy-900) 34%, var(--navy-850) 73%, #0b3042 100%);
+  background:
+    linear-gradient(90deg, rgb(4 20 31 / 97%) 0%, rgb(4 20 31 / 91%) 43%, rgb(4 28 42 / 63%) 70%, rgb(4 28 42 / 42%) 100%),
+    url("../images/hero-network-city-optimized.jpg") 68% center / cover no-repeat;
 }
 
 .hero__background {
@@ -339,12 +341,13 @@ h3 {
   z-index: 1;
   display: grid;
   min-height: 900px;
-  grid-template-columns: 716px 1fr;
-  gap: 60px;
+  grid-template-columns: 1fr;
   padding-top: 100px;
 }
 
 .hero__content {
+  z-index: 2;
+  max-width: 740px;
   padding-top: 126px;
 }
 
@@ -383,22 +386,6 @@ h3 {
   color: #c5d4dd;
   font-size: 0.875rem;
   font-weight: 700;
-}
-
-.hero__visual {
-  position: relative;
-  height: 650px;
-}
-
-.hero__visual img {
-  position: absolute;
-  top: 49px;
-  left: 0;
-  width: 396px;
-  height: 571px;
-  object-fit: contain;
-  animation: tower-float 5.2s ease-in-out infinite;
-  will-change: translate;
 }
 
 /* Autoridade */
@@ -465,7 +452,7 @@ h3 {
 }
 
 
-/* Mapa de atua��o */
+/* Mapa de atuação */
 .coverage {
   background:
     radial-gradient(circle at 14% 18%, rgb(39 180 232 / 12%), transparent 26rem),
@@ -831,7 +818,7 @@ h3 {
   }
 }
 
-/* Servi�os ANATEL */
+/* Serviços ANATEL */
 .services {
   background: var(--ice-100);
 }
@@ -912,7 +899,7 @@ h3 {
   color: #c5d4dd;
 }
 
-/* Solu��es */
+/* Soluções */
 .solutions {
   color: var(--white);
   background: var(--navy-900);
@@ -1064,7 +1051,7 @@ h3 {
   }
 }
 
-/* Outros �rg�os */
+/* Outros órgãos */
 .agencies {
   background: var(--white);
 }
@@ -1120,7 +1107,7 @@ h3 {
   background: rgb(99 210 243 / 8%);
 }
 
-/* Benef�cios */
+/* Benefícios */
 .benefits {
   background: var(--ice-100);
 }
@@ -1276,7 +1263,7 @@ h3 {
   color: #167d9f;
 }
 
-/* Rodap� */
+/* Rodapé */
 .site-footer {
   padding-top: 72px;
   color: #b9cad6;
@@ -1320,7 +1307,7 @@ h3 {
   font-size: 0.8125rem;
 }
 
-/* Anima��es */
+/* Animações */
 .js [data-reveal] {
   opacity: 1;
   transform: none;
@@ -1595,8 +1582,8 @@ h3 {
 }
 
 /* ==========================================================
-   VERS�O OBJETIVA - quatro blocos visuais
-   1. apresenta��o, 2. servi�os, 3. mapa, 4. rodap�.
+   VERSÃO OBJETIVA — quatro blocos visuais
+   1. apresentação, 2. serviços, 3. mapa, 4. rodapé.
    ========================================================== */
 [hidden] {
   display: none !important;
@@ -1617,7 +1604,7 @@ main {
 
 .hero__layout {
   min-height: 820px;
-  grid-template-columns: minmax(0, 690px) minmax(330px, 1fr);
+  grid-template-columns: 1fr;
   padding-bottom: 64px;
 }
 
@@ -1838,7 +1825,7 @@ main {
   animation-timing-function: cubic-bezier(0.16, 0.75, 0.22, 1);
 }
 
-/* Vers�o 2: leitura editorial inspirada no contraste fotogr�fico da refer�ncia. */
+/* Versão 2: leitura editorial inspirada no contraste fotográfico da referência. */
 .theme-editorial {
   --cyan-500: #f28a2e;
   --cyan-400: #f5a34f;
@@ -1848,8 +1835,8 @@ main {
 .theme-editorial .hero {
   min-height: 900px;
   background:
-    linear-gradient(90deg, rgb(6 19 31 / 96%) 0%, rgb(6 19 31 / 84%) 47%, rgb(49 24 13 / 38%) 100%),
-    url("../images/authority-bg.png") center / cover no-repeat;
+    linear-gradient(90deg, rgb(6 19 31 / 97%) 0%, rgb(6 19 31 / 90%) 45%, rgb(49 24 13 / 54%) 76%, rgb(49 24 13 / 31%) 100%),
+    url("../images/hero-network-city-optimized.jpg") 68% center / cover no-repeat;
 }
 
 .theme-editorial .hero__background {
@@ -1870,25 +1857,6 @@ main {
 
 .theme-editorial .hero h1 strong {
   color: var(--cyan-300);
-}
-
-.theme-editorial .hero__visual {
-  align-self: center;
-  height: 640px;
-  opacity: 0.78;
-}
-
-.theme-editorial .hero__visual::before {
-  position: absolute;
-  inset: 40px -120px 40px -20px;
-  border: 1px solid rgb(255 180 95 / 30%);
-  border-radius: 50% 0 0 50%;
-  background: linear-gradient(135deg, rgb(242 138 46 / 18%), transparent 62%);
-  content: "";
-}
-
-.theme-editorial .hero__visual img {
-  filter: sepia(0.22) saturate(0.86) contrast(1.04);
 }
 
 .theme-editorial .hero__editorial-nav {
@@ -1990,4 +1958,3 @@ main {
     font-size: 0.78rem;
   }
 }
-
