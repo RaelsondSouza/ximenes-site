@@ -1766,6 +1766,24 @@ main {
   filter: drop-shadow(0 0 10px rgb(99 210 243 / 65%));
 }
 
+.coverage-map__state-dots {
+  pointer-events: none;
+}
+
+.coverage-map__state-dot {
+  fill: var(--cyan-300);
+  stroke: #071c29;
+  stroke-width: 2.4;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 5px rgb(99 210 243 / 78%));
+  animation: map-state-dot 2.4s ease-in-out infinite;
+}
+
+@keyframes map-state-dot {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
 .coverage-map__panel {
   min-height: 270px;
   padding: 24px 20px;
