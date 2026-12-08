@@ -1961,3 +1961,52 @@ main {
     font-size: 0.78rem;
   }
 }
+
+/* Notebooks: telas largas com pouca altura útil. */
+@media (min-width: 901px) and (max-height: 900px) {
+  .hero,
+  .theme-editorial .hero,
+  .hero__layout,
+  .theme-editorial .hero__layout {
+    min-height: 100svh;
+  }
+
+  .hero__layout,
+  .theme-editorial .hero__layout {
+    padding-top: 76px;
+    padding-bottom: 24px;
+  }
+
+  .hero__content,
+  .theme-editorial .hero__content {
+    max-width: 860px;
+    padding-top: 42px;
+  }
+
+  .hero h1 {
+    max-width: 850px;
+    margin-bottom: 18px;
+    font-size: clamp(3rem, 3.8vw, 4rem);
+    line-height: 1.04;
+  }
+
+  .hero__description {
+    width: min(100%, 650px);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .hero__highlights {
+    gap: 7px;
+    margin-top: 18px;
+    font-size: 0.9rem;
+  }
+
+  .hero__actions {
+    margin-top: 24px;
+  }
+
+  .theme-editorial .hero__editorial-nav {
+    margin: 26px 0 18px;
+  }
+}
