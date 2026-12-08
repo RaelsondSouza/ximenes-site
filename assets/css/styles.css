@@ -1860,15 +1860,13 @@ main {
 }
 
 .theme-editorial .hero__editorial-nav {
-  position: absolute;
+  position: relative;
   z-index: 4;
-  right: 0;
-  bottom: 40px;
-  left: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 44px;
   max-width: 850px;
+  margin: 56px 0 44px;
 }
 
 .theme-editorial .hero__editorial-nav span {
@@ -1934,8 +1932,6 @@ main {
   }
 
   .theme-editorial .hero__editorial-nav {
-    position: relative;
-    bottom: auto;
     grid-column: 1;
     margin: 10px 0 40px;
   }
