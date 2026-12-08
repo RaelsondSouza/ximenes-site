@@ -1652,10 +1652,6 @@ main {
   margin-top: 36px;
 }
 
-.hero__editorial-nav {
-  display: none;
-}
-
 .services {
   background:
     radial-gradient(circle at 85% 10%, rgb(39 180 232 / 10%), transparent 28rem),
@@ -1884,36 +1880,6 @@ main {
   color: var(--cyan-300);
 }
 
-.theme-editorial .hero__editorial-nav {
-  position: relative;
-  z-index: 4;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 44px;
-  max-width: 850px;
-  margin: 56px 0 44px;
-}
-
-.theme-editorial .hero__editorial-nav span {
-  display: grid;
-  min-height: 74px;
-  align-content: space-between;
-  padding-bottom: 14px;
-  border-bottom: 2px solid rgb(255 255 255 / 28%);
-  color: #d9d3cf;
-  font-weight: 700;
-}
-
-.theme-editorial .hero__editorial-nav span:first-child {
-  border-color: var(--cyan-300);
-  color: var(--white);
-}
-
-.theme-editorial .hero__editorial-nav b {
-  color: var(--cyan-300);
-  font-size: 1.35rem;
-}
-
 .theme-editorial .service-card--featured,
 .theme-editorial .coverage-map {
   background-color: #151d23;
@@ -1956,10 +1922,6 @@ main {
     text-align: left;
   }
 
-  .theme-editorial .hero__editorial-nav {
-    grid-column: 1;
-    margin: 10px 0 40px;
-  }
 }
 
 @media (max-width: 720px) {
@@ -1971,13 +1933,6 @@ main {
     min-height: 0;
   }
 
-  .theme-editorial .hero__editorial-nav {
-    gap: 14px;
-  }
-
-  .theme-editorial .hero__editorial-nav span {
-    font-size: 0.78rem;
-  }
 }
 
 /* Notebooks: telas largas com pouca altura útil. */
@@ -2024,7 +1979,4 @@ main {
     margin-top: 24px;
   }
 
-  .theme-editorial .hero__editorial-nav {
-    margin: 26px 0 18px;
-  }
 }
