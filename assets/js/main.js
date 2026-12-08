@@ -123,7 +123,13 @@ statePaths.forEach((path) => {
   path.setAttribute("aria-label", `${coverage.name}: ver cidades atendidas`);
   path.setAttribute("aria-pressed", "false");
 
-  path.addEventListener("click", () => selectState(stateCode));
+  path.addEventListener("click", (event) => {
+    selectState(stateCode);
+
+    // O clique com mouse/toque não deve manter o retângulo de foco do SVG.
+    // A navegação por teclado continua preservando o foco visível no estado.
+    if (event.detail > 0) path.blur();
+  });
   path.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
