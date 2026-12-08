@@ -1750,7 +1750,14 @@ main {
 .coverage-map__states path.has-coverage:focus-visible {
   opacity: 1;
   filter: brightness(1.22) drop-shadow(0 0 7px rgb(99 210 243 / 55%));
-  outline: none;
+  outline: none !important;
+  stroke: rgb(255 255 255 / 92%);
+  stroke-width: 2.2;
+  paint-order: stroke fill;
+}
+
+.coverage-map__states path:focus {
+  outline: none !important;
 }
 
 .coverage-map__states path.is-active {
