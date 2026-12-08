@@ -142,6 +142,160 @@ if (buttonList) {
 
 selectState("DF");
 
+// Zoom e deslocamento do mapa: botões, scroll do mouse, teclado e gesto de pinça.
+const mapViewport = document.querySelector("[data-map-viewport]");
+const mapStage = document.querySelector("[data-map-stage]");
+const zoomInButton = document.querySelector("[data-map-zoom-in]");
+const zoomOutButton = document.querySelector("[data-map-zoom-out]");
+const zoomResetButton = document.querySelector("[data-map-zoom-reset]");
+const zoomLabel = document.querySelector("[data-map-zoom-label]");
+
+if (mapViewport && mapStage && zoomInButton && zoomOutButton && zoomResetButton && zoomLabel) {
+  const minimumZoom = 1;
+  const maximumZoom = 3;
+  const zoomStep = 0.25;
+  const pointers = new Map();
+
+  let zoom = minimumZoom;
+  let offsetX = 0;
+  let offsetY = 0;
+  let dragStart = null;
+  let pinchStart = null;
+
+  const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
+
+  const clampOffsets = () => {
+    const bounds = mapViewport.getBoundingClientRect();
+    const maximumX = Math.max(0, (bounds.width * (zoom - 1)) / 2);
+    const maximumY = Math.max(0, (bounds.height * (zoom - 1)) / 2);
+    offsetX = clamp(offsetX, -maximumX, maximumX);
+    offsetY = clamp(offsetY, -maximumY, maximumY);
+  };
+
+  const renderZoom = () => {
+    clampOffsets();
+    mapStage.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${zoom})`;
+    zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+    zoomOutButton.disabled = zoom <= minimumZoom;
+    zoomInButton.disabled = zoom >= maximumZoom;
+    zoomResetButton.disabled = zoom <= minimumZoom && offsetX === 0 && offsetY === 0;
+    mapViewport.classList.toggle("is-zoomed", zoom > minimumZoom);
+  };
+
+  const setZoom = (requestedZoom, focalPoint = null) => {
+    const nextZoom = clamp(requestedZoom, minimumZoom, maximumZoom);
+    if (nextZoom === zoom) return;
+
+    if (focalPoint) {
+      const bounds = mapViewport.getBoundingClientRect();
+      const pointX = focalPoint.x - bounds.left - (bounds.width / 2);
+      const pointY = focalPoint.y - bounds.top - (bounds.height / 2);
+      const ratio = nextZoom / zoom;
+      offsetX = pointX - ((pointX - offsetX) * ratio);
+      offsetY = pointY - ((pointY - offsetY) * ratio);
+    }
+
+    zoom = nextZoom;
+    if (zoom === minimumZoom) {
+      offsetX = 0;
+      offsetY = 0;
+    }
+    renderZoom();
+  };
+
+  const resetZoom = () => {
+    zoom = minimumZoom;
+    offsetX = 0;
+    offsetY = 0;
+    renderZoom();
+  };
+
+  zoomInButton.addEventListener("click", () => setZoom(zoom + zoomStep));
+  zoomOutButton.addEventListener("click", () => setZoom(zoom - zoomStep));
+  zoomResetButton.addEventListener("click", resetZoom);
+
+  mapViewport.addEventListener("wheel", (event) => {
+    const direction = event.deltaY < 0 ? zoomStep : -zoomStep;
+    if ((direction < 0 && zoom <= minimumZoom) || (direction > 0 && zoom >= maximumZoom)) return;
+    event.preventDefault();
+    setZoom(zoom + direction, { x: event.clientX, y: event.clientY });
+  }, { passive: false });
+
+  mapViewport.addEventListener("dblclick", (event) => {
+    if (event.target.closest(".coverage-map__zoom")) return;
+    setZoom(zoom + 0.5, { x: event.clientX, y: event.clientY });
+  });
+
+  mapViewport.addEventListener("keydown", (event) => {
+    if (event.key === "+" || event.key === "=") {
+      event.preventDefault();
+      setZoom(zoom + zoomStep);
+    } else if (event.key === "-") {
+      event.preventDefault();
+      setZoom(zoom - zoomStep);
+    } else if (event.key === "0" || event.key === "Escape") {
+      event.preventDefault();
+      resetZoom();
+    }
+  });
+
+  mapViewport.addEventListener("pointerdown", (event) => {
+    if (event.target.closest(".coverage-map__zoom")) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    mapViewport.setPointerCapture(event.pointerId);
+
+    if (pointers.size === 1) {
+      dragStart = { x: event.clientX, y: event.clientY, offsetX, offsetY };
+    } else if (pointers.size === 2) {
+      const [first, second] = [...pointers.values()];
+      pinchStart = {
+        distance: Math.hypot(second.x - first.x, second.y - first.y),
+        zoom
+      };
+      dragStart = null;
+    }
+  });
+
+  mapViewport.addEventListener("pointermove", (event) => {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    if (pointers.size === 2 && pinchStart) {
+      const [first, second] = [...pointers.values()];
+      const distance = Math.hypot(second.x - first.x, second.y - first.y);
+      const center = { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 };
+      setZoom(pinchStart.zoom * (distance / pinchStart.distance), center);
+      return;
+    }
+
+    if (pointers.size === 1 && dragStart && zoom > minimumZoom) {
+      offsetX = dragStart.offsetX + (event.clientX - dragStart.x);
+      offsetY = dragStart.offsetY + (event.clientY - dragStart.y);
+      mapViewport.classList.add("is-dragging");
+      renderZoom();
+    }
+  });
+
+  const releasePointer = (event) => {
+    pointers.delete(event.pointerId);
+    mapViewport.classList.remove("is-dragging");
+    pinchStart = null;
+
+    if (pointers.size === 1) {
+      const [remaining] = pointers.values();
+      dragStart = { x: remaining.x, y: remaining.y, offsetX, offsetY };
+    } else {
+      dragStart = null;
+    }
+  };
+
+  mapViewport.addEventListener("pointerup", releasePointer);
+  mapViewport.addEventListener("pointercancel", releasePointer);
+  window.addEventListener("resize", renderZoom, { passive: true });
+
+  renderZoom();
+}
+
 document.querySelectorAll("[data-current-year]").forEach((item) => {
   item.textContent = String(new Date().getFullYear());
 });
