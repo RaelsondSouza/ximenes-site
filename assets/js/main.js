@@ -5,23 +5,25 @@ document.documentElement.classList.add("js");
 const header = document.querySelector("[data-header]");
 const menuButton = document.querySelector("[data-menu-button]");
 const navigation = document.querySelector("[data-navigation]");
-const contactForm = document.querySelector("[data-contact-form]");
-const formStatus = document.querySelector("[data-form-status]");
 
-// Mantém o cabeçalho legível durante a rolagem.
+// O endereço /modelo-laranja/ encaminha para a mesma página com este tema.
+const pageParams = new URLSearchParams(window.location.search);
+if (pageParams.get("tema") === "laranja") {
+  document.body.classList.add("theme-orange");
+}
+
 const updateHeader = () => {
   header?.classList.toggle("is-scrolled", window.scrollY > 24);
 };
 
-updateHeader();
-window.addEventListener("scroll", updateHeader, { passive: true });
-
-// Menu acessível para tablets e celulares.
 const closeMenu = () => {
   menuButton?.setAttribute("aria-expanded", "false");
   navigation?.classList.remove("is-open");
   document.body.classList.remove("menu-open");
 };
+
+updateHeader();
+window.addEventListener("scroll", updateHeader, { passive: true });
 
 menuButton?.addEventListener("click", () => {
   const willOpen = menuButton.getAttribute("aria-expanded") !== "true";
@@ -38,7 +40,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMenu();
 });
 
-// Entrada suave dos elementos. Sem animação quando o usuário reduz movimento.
+// Animações de entrada respeitam a preferência de movimento reduzido.
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revealItems = document.querySelectorAll("[data-reveal]");
 
@@ -61,41 +63,84 @@ if (reducedMotion || !("IntersectionObserver" in window)) {
   revealItems.forEach((item) => observer.observe(item));
 }
 
-// O contorno pontilhado reutiliza a silhueta do Brasil com uma leve expansão.
-const mapCountry = document.querySelector(".coverage-map__country");
-const mapOrbit = document.querySelector(".coverage-map__orbit");
+// Base demonstrativa. Troque apenas os nomes abaixo quando a lista oficial chegar.
+const coverageData = {
+  AM: { name: "Amazonas", cities: ["Manaus"] },
+  BA: { name: "Bahia", cities: ["Salvador"] },
+  CE: { name: "Ceará", cities: ["Fortaleza"] },
+  DF: { name: "Distrito Federal", cities: ["Brasília"] },
+  GO: { name: "Goiás", cities: ["Goiânia"] },
+  MG: { name: "Minas Gerais", cities: ["Belo Horizonte"] },
+  MT: { name: "Mato Grosso", cities: ["Cuiabá"] },
+  PE: { name: "Pernambuco", cities: ["Recife"] },
+  PR: { name: "Paraná", cities: ["Curitiba"] },
+  RJ: { name: "Rio de Janeiro", cities: ["Rio de Janeiro"] },
+  RO: { name: "Rondônia", cities: ["Porto Velho"] },
+  SP: { name: "São Paulo", cities: ["São Paulo"] }
+};
 
-if (mapCountry && mapOrbit) {
-  mapOrbit.setAttribute("d", mapCountry.getAttribute("d") || "");
+const statePaths = document.querySelectorAll(".coverage-map__states [data-state]");
+const stateName = document.querySelector("[data-map-state]");
+const cityList = document.querySelector("[data-map-cities]");
+const buttonList = document.querySelector("[data-map-buttons]");
+const stateButtons = new Map();
+
+const selectState = (stateCode) => {
+  const state = coverageData[stateCode];
+  if (!state || !stateName || !cityList) return;
+
+  stateName.textContent = state.name;
+  cityList.replaceChildren(...state.cities.map((city) => {
+    const item = document.createElement("li");
+    item.textContent = city;
+    return item;
+  }));
+
+  statePaths.forEach((path) => {
+    const selected = path.dataset.state === stateCode;
+    path.classList.toggle("is-active", selected);
+    path.setAttribute("aria-pressed", String(selected));
+  });
+
+  stateButtons.forEach((button, code) => {
+    const selected = code === stateCode;
+    button.classList.toggle("is-active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+};
+
+statePaths.forEach((path) => {
+  const stateCode = path.dataset.state;
+  const state = coverageData[stateCode];
+  if (!state) return;
+
+  path.classList.add("has-coverage");
+  path.setAttribute("role", "button");
+  path.setAttribute("tabindex", "0");
+  path.setAttribute("aria-label", `${state.name}: consultar municípios atendidos`);
+
+  path.addEventListener("click", () => selectState(stateCode));
+  path.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    selectState(stateCode);
+  });
+});
+
+if (buttonList) {
+  Object.keys(coverageData).sort().forEach((stateCode) => {
+    const button = document.createElement("button");
+    button.className = "coverage-map__state-button";
+    button.type = "button";
+    button.textContent = stateCode;
+    button.setAttribute("aria-label", `Ver municípios de ${coverageData[stateCode].name}`);
+    button.addEventListener("click", () => selectState(stateCode));
+    buttonList.append(button);
+    stateButtons.set(stateCode, button);
+  });
 }
 
-// O formulário não armazena dados: ele apenas prepara uma conversa no WhatsApp.
-contactForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  if (!contactForm.reportValidity()) return;
-
-  const data = new FormData(contactForm);
-  const fields = {
-    nome: String(data.get("nome") || "").trim().slice(0, 80),
-    empresa: String(data.get("empresa") || "").trim().slice(0, 100),
-    contato: String(data.get("contato") || "").trim().slice(0, 120),
-    servico: String(data.get("servico") || "").trim().slice(0, 100)
-  };
-
-  const message = [
-    "Olá! Gostaria de falar com a Ximenes.",
-    "",
-    `Nome: ${fields.nome}`,
-    `Empresa: ${fields.empresa || "Não informada"}`,
-    `Contato: ${fields.contato}`,
-    `Interesse: ${fields.servico}`
-  ].join("\n");
-
-  const whatsappUrl = `https://wa.me/5561981590757?text=${encodeURIComponent(message)}`;
-  formStatus.textContent = "Abrindo uma conversa segura no WhatsApp…";
-  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-});
+selectState("DF");
 
 document.querySelectorAll("[data-current-year]").forEach((item) => {
   item.textContent = String(new Date().getFullYear());
