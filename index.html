@@ -9,8 +9,8 @@
   <title>Ximenes Consultoria Telecom</title>
   <link rel="preload" href="assets/images/authority-bg.png" as="image" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/styles.css?v=20261202-clients">
-  <link rel="stylesheet" href="assets/css/redesign.css?v=20261208-consultoria">
-  <script src="assets/js/main.js?v=20261208-consultoria" defer></script>
+  <link rel="stylesheet" href="assets/css/redesign.css?v=20261208-zoom1">
+  <script src="assets/js/main.js?v=20261208-zoom1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -142,7 +142,9 @@
           </div>
 
           <div class="coverage-map__canvas" role="group" aria-label="Mapa interativo do Brasil. Selecione um estado destacado para consultar os municípios.">
-            <svg class="coverage-map__shape" viewBox="0 0 520 520" role="img" aria-labelledby="brazil-map-title brazil-map-description">
+            <div class="coverage-map__viewport" data-map-viewport tabindex="0" aria-label="Área ampliável do mapa do Brasil">
+              <div class="coverage-map__stage" data-map-stage>
+                <svg class="coverage-map__shape" viewBox="0 0 520 520" role="img" aria-labelledby="brazil-map-title brazil-map-description">
               <title id="brazil-map-title">Mapa do Brasil</title>
               <desc id="brazil-map-description">Mapa colorido do Brasil com estados interativos de atuação demonstrativa.</desc>
               <defs>
@@ -187,7 +189,16 @@
               <path data-state="TO" d="M294.2 228.2 L295.3 231.8 L294.6 239.5 L295.5 241.9 L296.6 242.3 L297.4 240.1 L300.5 237.3 L298.7 241.6 L308.6 246.8 L311.3 241.6 L312.7 243.4 L313.9 241.7 L316.2 244.0 L316.9 247.2 L317.6 245.3 L318.2 246.9 L321.5 245.5 L321.2 247.1 L322.2 246.4 L325.1 247.4 L326.4 248.9 L327.0 245.0 L329.4 246.7 L336.1 243.5 L339.2 243.5 L339.6 241.9 L340.2 243.7 L342.8 243.0 L340.6 243.4 L340.9 239.3 L341.9 238.5 L340.1 236.8 L339.9 233.6 L340.7 232.4 L340.2 229.1 L343.2 229.0 L339.4 227.9 L338.2 225.2 L342.7 218.2 L345.9 216.5 L346.9 213.2 L344.9 215.5 L343.8 213.5 L340.6 213.5 L338.6 209.4 L337.2 208.7 L338.3 206.8 L337.4 205.2 L336.1 205.2 L334.1 201.5 L332.8 201.5 L335.8 194.0 L338.3 193.4 L339.1 190.7 L337.6 188.8 L333.3 190.6 L327.3 184.0 L328.5 182.9 L325.7 181.0 L327.8 179.4 L329.5 171.2 L327.6 162.7 L324.8 161.9 L323.7 160.3 L319.2 159.5 L315.1 161.5 L319.1 162.0 L321.5 164.2 L320.1 165.5 L320.6 167.9 L318.4 170.6 L319.1 172.2 L316.4 173.6 L316.0 175.6 L310.3 178.4 L310.5 181.3 L308.5 184.6 L310.8 187.8 L310.2 192.2 L306.3 199.0 L301.6 203.9 L295.7 218.6 L294.2 228.2 Z"></path>
               </g>
               <path class="coverage-map__orbit" pathLength="1" aria-hidden="true"></path>
-            </svg>
+                </svg>
+              </div>
+              <div class="coverage-map__zoom" aria-label="Controles de zoom do mapa">
+                <button type="button" data-map-zoom-out aria-label="Reduzir mapa">−</button>
+                <span data-map-zoom-label aria-live="polite">100%</span>
+                <button type="button" data-map-zoom-in aria-label="Ampliar mapa">+</button>
+                <button class="coverage-map__zoom-reset" type="button" data-map-zoom-reset>Restaurar</button>
+              </div>
+              <p class="coverage-map__zoom-hint">Use os botões, o scroll do mouse ou o gesto de pinça.</p>
+            </div>
             <aside class="coverage-map__details" aria-live="polite">
               <span class="coverage-map__details-label">Estado selecionado</span>
               <strong data-map-state>Distrito Federal</strong>
