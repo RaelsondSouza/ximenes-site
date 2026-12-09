@@ -1874,6 +1874,10 @@ main {
   color: var(--cyan-300);
 }
 
+.theme-editorial .hero .eyebrow {
+  color: var(--cyan-400);
+}
+
 .theme-editorial .service-card--featured,
 .theme-editorial .coverage-map {
   background-color: #151d23;
