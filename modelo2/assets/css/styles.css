@@ -1,6 +1,6 @@
 /* ==========================================================
-   XIMENES - ESTILOS GERAIS
-   Estrutura: base, componentes, se��es, anima��es e responsivo.
+   XIMENES — ESTILOS GERAIS
+   Estrutura: base, componentes, seções, animações e responsivo.
    ========================================================== */
 
 :root {
@@ -176,7 +176,7 @@ h3 {
   transform: translateY(0);
 }
 
-/* Bot�es */
+/* Botões */
 .button {
   display: inline-flex;
   min-height: 60px;
@@ -240,7 +240,7 @@ h3 {
   line-height: 1;
 }
 
-/* Cabe�alho */
+/* Cabeçalho */
 .site-header {
   position: absolute;
   z-index: 50;
@@ -317,7 +317,7 @@ h3 {
   transition: transform var(--transition), opacity var(--transition);
 }
 
-/* Hero - medidas baseadas no frame 1530 � 900 do Figma */
+/* Hero — medidas baseadas no frame 1530 × 900 do Figma */
 .hero {
   position: relative;
   min-height: 900px;
@@ -452,7 +452,7 @@ h3 {
 }
 
 
-/* Mapa de atua��o */
+/* Mapa de atuação */
 .coverage {
   background:
     radial-gradient(circle at 14% 18%, rgb(39 180 232 / 12%), transparent 26rem),
@@ -818,7 +818,7 @@ h3 {
   }
 }
 
-/* Servi�os ANATEL */
+/* Serviços ANATEL */
 .services {
   background: var(--ice-100);
 }
@@ -899,7 +899,7 @@ h3 {
   color: #c5d4dd;
 }
 
-/* Solu��es */
+/* Soluções */
 .solutions {
   color: var(--white);
   background: var(--navy-900);
@@ -1051,7 +1051,7 @@ h3 {
   }
 }
 
-/* Outros �rg�os */
+/* Outros órgãos */
 .agencies {
   background: var(--white);
 }
@@ -1107,7 +1107,7 @@ h3 {
   background: rgb(99 210 243 / 8%);
 }
 
-/* Benef�cios */
+/* Benefícios */
 .benefits {
   background: var(--ice-100);
 }
@@ -1263,7 +1263,7 @@ h3 {
   color: #167d9f;
 }
 
-/* Rodap� */
+/* Rodapé */
 .site-footer {
   padding-top: 72px;
   color: #b9cad6;
@@ -1307,7 +1307,7 @@ h3 {
   font-size: 0.8125rem;
 }
 
-/* Anima��es */
+/* Animações */
 .js [data-reveal] {
   opacity: 1;
   transform: none;
@@ -1582,8 +1582,8 @@ h3 {
 }
 
 /* ==========================================================
-   VERS�O OBJETIVA - quatro blocos visuais
-   1. apresenta��o, 2. servi�os, 3. mapa, 4. rodap�.
+   VERSÃO OBJETIVA — quatro blocos visuais
+   1. apresentação, 2. serviços, 3. mapa, 4. rodapé.
    ========================================================== */
 [hidden] {
   display: none !important;
@@ -1846,7 +1846,7 @@ main {
   animation-timing-function: cubic-bezier(0.16, 0.75, 0.22, 1);
 }
 
-/* Vers�o 2: leitura editorial inspirada no contraste fotogr�fico da refer�ncia. */
+/* Versão 2: leitura editorial inspirada no contraste fotográfico da referência. */
 .theme-editorial {
   --cyan-500: #f28a2e;
   --cyan-400: #f5a34f;
@@ -1929,7 +1929,7 @@ main {
 
 }
 
-/* Notebooks: telas largas com pouca altura �til. */
+/* Notebooks: telas largas com pouca altura útil. */
 @media (min-width: 901px) and (max-height: 900px) {
   .hero,
   .theme-editorial .hero,
@@ -1975,7 +1975,7 @@ main {
 
 }
 
-/* Hero compacto e responsivo para as resolu��es mais comuns. */
+/* Hero compacto e responsivo para as resoluções mais comuns. */
 .hero,
 .theme-editorial .hero {
   min-height: clamp(680px, 88svh, 840px);
@@ -2152,4 +2152,3 @@ main {
     margin-top: 18px;
   }
 }
-
