@@ -2,16 +2,13 @@
 
 document.documentElement.classList.add("js");
 
-// A segunda proposta usa a mesma base de conteúdo para facilitar a manutenção.
-const selectedTheme = new URLSearchParams(window.location.search).get("tema");
-if (selectedTheme === "editorial") {
-  document.body.classList.add("theme-editorial");
-}
-
 const header = document.querySelector("[data-header]");
 const menuButton = document.querySelector("[data-menu-button]");
 const navigation = document.querySelector("[data-navigation]");
+const contactForm = document.querySelector("[data-contact-form]");
+const formStatus = document.querySelector("[data-form-status]");
 
+// Mant�m o cabe�alho leg�vel durante a rolagem.
 const updateHeader = () => {
   header?.classList.toggle("is-scrolled", window.scrollY > 24);
 };
@@ -19,6 +16,7 @@ const updateHeader = () => {
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
 
+// Menu acess�vel para tablets e celulares.
 const closeMenu = () => {
   menuButton?.setAttribute("aria-expanded", "false");
   navigation?.classList.remove("is-open");
@@ -40,13 +38,13 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMenu();
 });
 
-// Entradas mais lentas para que cada bloco tenha tempo de leitura.
+// Entrada suave dos elementos. Sem anima��o quando o usu�rio reduz movimento.
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revealItems = document.querySelectorAll("[data-reveal]");
 
 revealItems.forEach((item) => {
   const delay = Number(item.dataset.delay || 0);
-  item.style.setProperty("--reveal-delay", `${Math.min(delay, 600)}ms`);
+  item.style.setProperty("--reveal-delay", `${Math.min(delay, 300)}ms`);
 });
 
 if (reducedMotion || !("IntersectionObserver" in window)) {
@@ -58,11 +56,12 @@ if (reducedMotion || !("IntersectionObserver" in window)) {
       entry.target.classList.add("is-visible");
       currentObserver.unobserve(entry.target);
     });
-  }, { rootMargin: "0px 0px -8%", threshold: 0.16 });
+  }, { rootMargin: "0px 0px -10%", threshold: 0.12 });
 
   revealItems.forEach((item) => observer.observe(item));
 }
 
+// O contorno pontilhado reutiliza a silhueta do Brasil com uma leve expans�o.
 const mapCountry = document.querySelector(".coverage-map__country");
 const mapOrbit = document.querySelector(".coverage-map__orbit");
 
@@ -70,87 +69,33 @@ if (mapCountry && mapOrbit) {
   mapOrbit.setAttribute("d", mapCountry.getAttribute("d") || "");
 }
 
-// Troque somente as cidades abaixo quando a relação oficial chegar.
-const coverageByState = {
-  AM: { name: "Amazonas", cities: ["Manaus"] },
-  BA: { name: "Bahia", cities: ["Salvador"] },
-  CE: { name: "Ceará", cities: ["Fortaleza"] },
-  DF: { name: "Distrito Federal", cities: ["Brasília"] },
-  GO: { name: "Goiás", cities: ["Goiânia"] },
-  MG: { name: "Minas Gerais", cities: ["Belo Horizonte"] },
-  MT: { name: "Mato Grosso", cities: ["Cuiabá"] },
-  PE: { name: "Pernambuco", cities: ["Recife"] },
-  PR: { name: "Paraná", cities: ["Curitiba"] },
-  RJ: { name: "Rio de Janeiro", cities: ["Rio de Janeiro"] },
-  RO: { name: "Rondônia", cities: ["Porto Velho"] },
-  SP: { name: "São Paulo", cities: ["São Paulo"] }
-};
+// O formul�rio n�o armazena dados: ele apenas prepara uma conversa no WhatsApp.
+contactForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-const statePaths = document.querySelectorAll(".coverage-map__states [data-state]");
-const stateTitle = document.querySelector("[data-map-state]");
-const cityList = document.querySelector("[data-map-cities]");
-const stateDotsLayer = document.querySelector(".coverage-map__state-dots");
-const svgNamespace = "http://www.w3.org/2000/svg";
+  if (!contactForm.reportValidity()) return;
 
-const selectState = (stateCode) => {
-  const coverage = coverageByState[stateCode];
-  if (!coverage || !stateTitle || !cityList) return;
+  const data = new FormData(contactForm);
+  const fields = {
+    nome: String(data.get("nome") || "").trim().slice(0, 80),
+    empresa: String(data.get("empresa") || "").trim().slice(0, 100),
+    contato: String(data.get("contato") || "").trim().slice(0, 120),
+    servico: String(data.get("servico") || "").trim().slice(0, 100)
+  };
 
-  statePaths.forEach((path) => {
-    const selected = path.dataset.state === stateCode;
-    path.classList.toggle("is-active", selected);
-    path.setAttribute("aria-pressed", String(selected));
-  });
+  const message = [
+    "Ol�! Gostaria de falar com a Ximenes.",
+    "",
+    `Nome: ${fields.nome}`,
+    `Empresa: ${fields.empresa || "N�o informada"}`,
+    `Contato: ${fields.contato}`,
+    `Interesse: ${fields.servico}`
+  ].join("\n");
 
-  stateTitle.textContent = coverage.name;
-  cityList.replaceChildren(...coverage.cities.map((city) => {
-    const item = document.createElement("li");
-    item.textContent = city;
-    return item;
-  }));
-};
-
-statePaths.forEach((path) => {
-  const stateCode = path.dataset.state || "";
-  const coverage = coverageByState[stateCode];
-
-  if (!coverage) {
-    path.setAttribute("aria-hidden", "true");
-    return;
-  }
-
-  path.classList.add("has-coverage");
-  path.setAttribute("role", "button");
-  path.setAttribute("tabindex", "0");
-  path.setAttribute("aria-label", `${coverage.name}: ver cidades atendidas`);
-  path.setAttribute("aria-pressed", "false");
-
-  if (stateDotsLayer) {
-    const bounds = path.getBBox();
-    const dot = document.createElementNS(svgNamespace, "circle");
-    dot.classList.add("coverage-map__state-dot");
-    dot.setAttribute("data-state-dot", stateCode);
-    dot.setAttribute("cx", String(bounds.x + bounds.width / 2));
-    dot.setAttribute("cy", String(bounds.y + bounds.height / 2));
-    dot.setAttribute("r", stateCode === "DF" ? "3.2" : "4.6");
-    stateDotsLayer.append(dot);
-  }
-
-  path.addEventListener("click", (event) => {
-    selectState(stateCode);
-
-    // O clique com mouse/toque não deve manter o retângulo de foco do SVG.
-    // A navegação por teclado continua preservando o foco visível no estado.
-    if (event.detail > 0) path.blur();
-  });
-  path.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    selectState(stateCode);
-  });
+  const whatsappUrl = `https://wa.me/5561981590757?text=${encodeURIComponent(message)}`;
+  formStatus.textContent = "Abrindo uma conversa segura no WhatsApp.";
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
-
-selectState("DF");
 
 document.querySelectorAll("[data-current-year]").forEach((item) => {
   item.textContent = String(new Date().getFullYear());

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="900" viewBox="0 0 1920 900" fill="none">
+  <style>
+    .grid{animation:gridPulse 8s ease-in-out infinite}
+    .mass{transform-origin:1270px 260px;animation:massFloat 8s ease-in-out infinite}
+    .orbit{transform-origin:1515px 205px;animation:orbitDrift 14s ease-in-out infinite}
+    .signal{animation:signalMove 10s linear infinite}
+    .circuit-light{fill:none;stroke:#73DFFF;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:46 1100;filter:url(#softGlow);animation:circuitFlow 7s linear infinite}
+    .circuit-light--second{animation-delay:-3.2s;animation-duration:7.8s}
+    .circuit-light--third{animation-delay:-1.4s;animation-duration:6.6s}
+    .circuit-light--fourth{animation-delay:-4.8s;animation-duration:8.4s}
+    .circuit-light--fifth{animation-delay:-2.5s;animation-duration:7.4s}
+    @keyframes gridPulse{0%,100%{opacity:.34}50%{opacity:.62}}
+    @keyframes massFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.016)}}
+    @keyframes orbitDrift{0%,100%{transform:translate(0,0) rotate(-1deg)}50%{transform:translate(-14px,10px) rotate(2deg)}}
+    @keyframes signalMove{to{stroke-dashoffset:-120}}
+    @keyframes circuitFlow{0%{stroke-dashoffset:0;opacity:0}15%{opacity:.46}78%{opacity:.46}100%{stroke-dashoffset:-1146;opacity:0}}
+    @media (prefers-reduced-motion:reduce){.grid,.mass,.orbit,.signal,.circuit-light{animation:none}}
+  </style>
+  <defs>
+    <linearGradient id="massFill" x1="1060" y1="-80" x2="1510" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#227495" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#0D4057" stop-opacity=".54"/>
+    </linearGradient>
+    <linearGradient id="orbitStroke" x1="1130" y1="-180" x2="1900" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2CC0ED" stop-opacity=".08"/>
+      <stop offset=".46" stop-color="#2CC0ED" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#2CC0ED" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="gridStroke" x1="1040" y1="60" x2="1640" y2="730" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#43C6EE" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#43C6EE" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#43C6EE" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g class="grid" stroke="url(#gridStroke)" stroke-width="1">
+    <path d="M1020 108H1660M1020 208H1660M1020 308H1660M1020 408H1660M1020 508H1660M1020 608H1660M1020 708H1660"/>
+    <path d="M1080 48V748M1180 48V748M1280 48V748M1380 48V748M1480 48V748M1580 48V748"/>
+  </g>
+
+  <circle class="mass" cx="1270" cy="260" r="305" fill="url(#massFill)"/>
+
+  <g aria-hidden="true">
+    <path class="circuit-light" d="M1020 208H1280V408H1480V608H1660"/>
+    <path class="circuit-light circuit-light--second" d="M1080 748V508H1380V308H1580V48"/>
+    <path class="circuit-light circuit-light--third" d="M1020 108H1180V308H1380"/>
+    <path class="circuit-light circuit-light--fourth" d="M1180 48V208H1480V508H1660"/>
+    <path class="circuit-light circuit-light--fifth" d="M1020 708H1280V508H1580"/>
+  </g>
+
+  <g class="orbit">
+    <circle cx="1515" cy="205" r="390" stroke="url(#orbitStroke)" stroke-width="1.25"/>
+    <circle class="signal" cx="1515" cy="205" r="354" stroke="#2CC0ED" stroke-opacity=".22" stroke-width="1.2" stroke-dasharray="18 102"/>
+  </g>
+
+  <g fill="#54CBEF">
+    <circle cx="1080" cy="208" r="2" opacity=".4"/>
+    <circle cx="1380" cy="408" r="2" opacity=".28"/>
+    <circle cx="1580" cy="308" r="2" opacity=".34"/>
+  </g>
+</svg>
