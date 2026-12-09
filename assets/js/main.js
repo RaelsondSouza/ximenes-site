@@ -8,7 +8,7 @@ const navigation = document.querySelector("[data-navigation]");
 const contactForm = document.querySelector("[data-contact-form]");
 const formStatus = document.querySelector("[data-form-status]");
 
-// Mant�m o cabe�alho leg�vel durante a rolagem.
+// Mantém o cabeçalho legível durante a rolagem.
 const updateHeader = () => {
   header?.classList.toggle("is-scrolled", window.scrollY > 24);
 };
@@ -16,7 +16,7 @@ const updateHeader = () => {
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
 
-// Menu acess�vel para tablets e celulares.
+// Menu acessível para tablets e celulares.
 const closeMenu = () => {
   menuButton?.setAttribute("aria-expanded", "false");
   navigation?.classList.remove("is-open");
@@ -38,7 +38,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMenu();
 });
 
-// Entrada suave dos elementos. Sem anima��o quando o usu�rio reduz movimento.
+// Entrada suave dos elementos. Sem animação quando o usuário reduz movimento.
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revealItems = document.querySelectorAll("[data-reveal]");
 
@@ -61,7 +61,7 @@ if (reducedMotion || !("IntersectionObserver" in window)) {
   revealItems.forEach((item) => observer.observe(item));
 }
 
-// O contorno pontilhado reutiliza a silhueta do Brasil com uma leve expans�o.
+// O contorno pontilhado reutiliza a silhueta do Brasil com uma leve expansão.
 const mapCountry = document.querySelector(".coverage-map__country");
 const mapOrbit = document.querySelector(".coverage-map__orbit");
 
@@ -69,7 +69,7 @@ if (mapCountry && mapOrbit) {
   mapOrbit.setAttribute("d", mapCountry.getAttribute("d") || "");
 }
 
-// O formul�rio n�o armazena dados: ele apenas prepara uma conversa no WhatsApp.
+// O formulário não armazena dados: ele apenas prepara uma conversa no WhatsApp.
 contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -84,16 +84,16 @@ contactForm?.addEventListener("submit", (event) => {
   };
 
   const message = [
-    "Ol�! Gostaria de falar com a Ximenes.",
+    "Olá! Gostaria de falar com a Ximenes.",
     "",
     `Nome: ${fields.nome}`,
-    `Empresa: ${fields.empresa || "N�o informada"}`,
+    `Empresa: ${fields.empresa || "Não informada"}`,
     `Contato: ${fields.contato}`,
     `Interesse: ${fields.servico}`
   ].join("\n");
 
   const whatsappUrl = `https://wa.me/5561981590757?text=${encodeURIComponent(message)}`;
-  formStatus.textContent = "Abrindo uma conversa segura no WhatsApp.";
+  formStatus.textContent = "Abrindo uma conversa segura no WhatsApp…";
   window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
 
