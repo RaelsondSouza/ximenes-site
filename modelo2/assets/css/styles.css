@@ -1854,7 +1854,6 @@ main {
 }
 
 .theme-editorial .hero {
-  min-height: 900px;
   background:
     linear-gradient(90deg, rgb(6 19 31 / 97%) 0%, rgb(6 19 31 / 90%) 45%, rgb(49 24 13 / 54%) 76%, rgb(49 24 13 / 31%) 100%),
     url("../images/hero-network-city-optimized.jpg") 68% center / cover no-repeat;
@@ -1866,14 +1865,9 @@ main {
     linear-gradient(120deg, transparent 52%, rgb(242 138 46 / 15%));
 }
 
-.theme-editorial .hero__layout {
-  min-height: 900px;
-}
-
 .theme-editorial .hero__content {
   position: relative;
   z-index: 3;
-  padding-top: 118px;
 }
 
 .theme-editorial .hero h1 strong {
