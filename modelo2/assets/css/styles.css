@@ -1984,14 +1984,15 @@ main {
 .hero__layout,
 .theme-editorial .hero__layout {
   min-height: clamp(680px, 88svh, 840px);
-  padding-top: clamp(76px, 8vh, 92px);
-  padding-bottom: clamp(28px, 4vh, 44px);
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .hero__content,
 .theme-editorial .hero__content {
   max-width: 720px;
-  padding-top: clamp(34px, 5.5vh, 64px);
+  padding-top: 0;
 }
 
 .hero h1 {
@@ -2033,14 +2034,14 @@ main {
 
   .hero__layout,
   .theme-editorial .hero__layout {
-    padding-top: 74px;
-    padding-bottom: 28px;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .hero__content,
   .theme-editorial .hero__content {
     max-width: 680px;
-    padding-top: clamp(30px, 5vh, 48px);
+    padding-top: 0;
   }
 
   .hero h1 {
@@ -2126,13 +2127,13 @@ main {
 
   .hero__layout,
   .theme-editorial .hero__layout {
-    padding-top: 68px;
-    padding-bottom: 18px;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .hero__content,
   .theme-editorial .hero__content {
-    padding-top: 22px;
+    padding-top: 0;
   }
 
   .hero h1 {
