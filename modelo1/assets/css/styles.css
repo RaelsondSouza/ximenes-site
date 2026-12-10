@@ -1648,9 +1648,9 @@ main {
 }
 
 .hero { order: 1; }
-.coverage { order: 2; }
-.services { order: 3; }
-.solutions { order: 4; }
+.services { order: 2; }
+.solutions { order: 3; }
+.coverage { order: 4; }
 .contact { order: 5; }
 
 .hero {
