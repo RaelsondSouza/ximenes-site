@@ -1835,7 +1835,7 @@ main {
 
 .coverage-map__panel {
   display: flex;
-  height: 300px;
+  height: 330px;
   min-height: 270px;
   flex-direction: column;
   padding: 24px 20px;
@@ -2007,7 +2007,7 @@ main {
   }
 
   .coverage-map__panel {
-    height: 290px;
+    height: 320px;
     min-height: 0;
   }
 
