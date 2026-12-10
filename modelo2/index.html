@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self' https://wa.me; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; media-src 'self'; worker-src 'none'">
   <title>Ximenes Consultoria Telecom — Modelo 2</title>
   <link rel="preload" href="assets/images/hero-network-city-optimized.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261210-orange-header-orbit">
-  <script src="assets/js/main.js?v=20261208-map-dots" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261210-form-retaguarda">
+  <script src="assets/js/main.js?v=20261210-form-demo" defer></script>
 </head>
 <body class="theme-editorial">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -210,7 +210,7 @@
       </div>
     </section>
 
-    <section class="section solutions" id="solucoes" aria-labelledby="solutions-title" hidden>
+    <section class="section solutions" id="solucoes" aria-labelledby="solutions-title">
       <div class="container">
         <div class="solutions__heading" data-reveal>
           <p class="eyebrow eyebrow--light">Operação assistida</p>
@@ -290,7 +290,7 @@
       </div>
     </section>
 
-    <section class="section contact" id="contato" aria-labelledby="contact-title" hidden>
+    <section class="section contact" id="contato" aria-labelledby="contact-title">
       <div class="container contact__layout">
         <div class="contact__content" data-reveal>
           <p class="eyebrow eyebrow--dark">Pronto para regularizar e avançar?</p>
@@ -301,6 +301,49 @@
             <li><span class="check-icon" aria-hidden="true">✓</span> Planejamento regulatório personalizado</li>
           </ul>
         </div>
+
+        <form class="contact-form" action="#contato" method="post" data-demo-form data-reveal data-delay="100">
+          <p class="eyebrow">Fale com um especialista</p>
+          <h3>Conte-nos sobre sua operação</h3>
+          <p class="contact-form__intro">Preencha os dados abaixo para visualizar como será o contato com a Ximenes.</p>
+
+          <div class="form-grid">
+            <label>Nome
+              <input name="nome" type="text" autocomplete="name" maxlength="80" required placeholder="Como podemos chamar você?">
+            </label>
+            <label>Empresa
+              <input name="empresa" type="text" autocomplete="organization" maxlength="100" placeholder="Nome da empresa">
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label>E-mail
+              <input name="email" type="email" autocomplete="email" maxlength="120" required placeholder="voce@empresa.com.br">
+            </label>
+            <label>Telefone / WhatsApp
+              <input name="telefone" type="tel" autocomplete="tel" maxlength="24" placeholder="(00) 00000-0000">
+            </label>
+          </div>
+
+          <label>Como podemos ajudar?
+            <select name="servico" required>
+              <option value="">Selecione o serviço de interesse</option>
+              <option>Outorgas ANATEL</option>
+              <option>Acompanhamento regulatório</option>
+              <option>Fiscalização e obrigações</option>
+              <option>Radiodifusão</option>
+              <option>Outro assunto</option>
+            </select>
+          </label>
+
+          <label>Mensagem
+            <textarea name="mensagem" rows="5" maxlength="1500" required placeholder="Conte brevemente como a Ximenes pode ajudar sua operação."></textarea>
+          </label>
+
+          <button class="button button--dark button--full" type="submit">Enviar mensagem</button>
+          <p class="contact-form__privacy">Formulário demonstrativo: nenhum dado é enviado ou armazenado.</p>
+          <p class="contact-form__status" role="status" aria-live="polite" data-demo-form-status></p>
+        </form>
 
       </div>
     </section>
