@@ -70,20 +70,24 @@ if (mapCountry && mapOrbit) {
   mapOrbit.setAttribute("d", mapCountry.getAttribute("d") || "");
 }
 
-// Troque somente as cidades abaixo quando a relação oficial chegar.
+// Relação oficial de municípios atendidos, organizada por estado.
 const coverageByState = {
-  AM: { name: "Amazonas", cities: ["Manaus"] },
-  BA: { name: "Bahia", cities: ["Salvador"] },
-  CE: { name: "Ceará", cities: ["Fortaleza"] },
-  DF: { name: "Distrito Federal", cities: ["Brasília"] },
-  GO: { name: "Goiás", cities: ["Goiânia"] },
-  MG: { name: "Minas Gerais", cities: ["Belo Horizonte"] },
-  MT: { name: "Mato Grosso", cities: ["Cuiabá"] },
-  PE: { name: "Pernambuco", cities: ["Recife"] },
-  PR: { name: "Paraná", cities: ["Curitiba"] },
-  RJ: { name: "Rio de Janeiro", cities: ["Rio de Janeiro"] },
-  RO: { name: "Rondônia", cities: ["Porto Velho"] },
-  SP: { name: "São Paulo", cities: ["São Paulo"] }
+  AM: { name: "Amazonas", cities: ["Benjamin Constant", "Fonte Boa", "Santo Antônio do Içá", "Tabatinga", "Tefé"] },
+  BA: { name: "Bahia", cities: ["Baianópolis", "Canápolis", "Santa Maria da Vitória", "Santana"] },
+  CE: { name: "Ceará", cities: ["Aracati", "Beberibe", "Cascavel", "Fortaleza", "Fortim", "Icapuí", "Itaiçaba", "Palhano"] },
+  ES: { name: "Espírito Santo", cities: ["Conceição da Barra", "Jaguaré", "Nova Venécia", "Pedro Canário", "São Gabriel da Palha", "São Mateus", "Vila Valério"] },
+  GO: { name: "Goiás", cities: ["Goianésia", "Jaraguá", "Santa Isabel", "Santa Rita do Novo Destino", "Trombas", "Vila Propício"] },
+  MA: { name: "Maranhão", cities: ["Nova Olinda do Maranhão", "Pio XII", "Zé Doca"] },
+  MT: { name: "Mato Grosso", cities: ["Água Boa", "Campinápolis", "Campos de Júlio", "Canarana", "Confresa", "Conquista D'Oeste", "Cuiabá", "Lucas do Rio Verde", "Nova Lacerda", "Nova Monte Verde", "Nova Mutum", "Novo São Joaquim", "Pontes e Lacerda", "Porto Alegre do Norte", "Rondolândia", "Rondonópolis"] },
+  MG: { name: "Minas Gerais", cities: ["Belo Horizonte", "Capelinha", "Capitão Andrade", "Carlos Chagas", "Coroaci", "Divinolândia de Minas", "Gonzaga", "Governador Valadares", "Guanhães", "Ipanema", "Itabira", "Itabirito", "Itambacuri", "Itanhomi", "Jampruca", "João Monlevade", "Mariana", "Martinho Campos", "Nacip Raydan", "Ouro Preto", "Peçanha", "Poços de Caldas", "Pompéu", "Ribeirão das Neves", "Sabará", "Santa Efigênia de Minas", "Santa Luzia", "São Geraldo do Baixio", "São João Evangelista", "São José do Divino", "Sardoá", "Tarumirim", "Teófilo Otoni", "Tumiritinga", "Uberaba", "Uberlândia", "Virginópolis", "Virgolândia"] },
+  PA: { name: "Pará", cities: ["Ananindeua", "Barcarena", "Belém", "Canaã dos Carajás", "Concórdia do Pará", "Curionópolis", "Eldorado dos Carajás", "Goianésia do Pará", "Jacundá", "Marabá", "Parauapebas", "Tailândia", "Tucuruí", "Ulianópolis"] },
+  PB: { name: "Paraíba", cities: ["Campina Grande"] },
+  PR: { name: "Paraná", cities: ["Bocaiuva do Sul", "Campina Grande do Sul", "Curitiba", "Francisco Alves", "Iporã", "Maringá", "Pérola", "São José dos Pinhais", "Xambrê"] },
+  PI: { name: "Piauí", cities: ["Assunção do Piauí", "Bom Jesus", "Cristino Castro", "Currais", "Gilbués", "Monte Alegre do Piauí", "Redenção do Gurguéia"] },
+  RJ: { name: "Rio de Janeiro", cities: ["Itaguaí", "Niterói", "Rio de Janeiro", "São Gonçalo"] },
+  RS: { name: "Rio Grande do Sul", cities: ["Santa Maria"] },
+  RO: { name: "Rondônia", cities: ["Alta Floresta D'Oeste", "Alto Paraíso", "Ariquemes", "Cacaulândia", "Cacoal", "Candeias do Jamari", "Cujubim", "Espigão D'Oeste", "Guajará-Mirim", "Itapuã do Oeste", "Jaru", "Ji-Paraná", "Ministro Andreazza", "Ouro Preto do Oeste", "Porto Velho", "Presidente Médici", "Rio Crespo", "Rolim de Moura", "Santa Luzia D'Oeste", "São Miguel do Guaporé", "Teixeirópolis", "Vilhena"] },
+  SP: { name: "São Paulo", cities: ["Artur Nogueira", "Barueri", "Bebedouro", "Campinas", "Conchal", "Engenheiro Coelho", "Guarulhos", "Jaboticabal", "Mogi Guaçu", "Mogi Mirim", "Pitangueiras", "São José do Rio Preto", "São Paulo", "Sorocaba", "Taiaçu", "Taiúva", "Taquaral", "Taubaté"] }
 };
 
 const statePaths = document.querySelectorAll(".coverage-map__states [data-state]");
@@ -150,7 +154,7 @@ statePaths.forEach((path) => {
   });
 });
 
-selectState("DF");
+selectState("AM");
 
 // Demonstração do formulário: valida os campos sem transmitir ou armazenar dados.
 const demoForm = document.querySelector("[data-demo-form]");
