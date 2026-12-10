@@ -1834,7 +1834,10 @@ main {
 }
 
 .coverage-map__panel {
+  display: flex;
+  height: 300px;
   min-height: 270px;
+  flex-direction: column;
   padding: 24px 20px;
   border: 1px solid rgb(99 210 243 / 18%);
   border-radius: 18px;
@@ -1858,10 +1861,31 @@ main {
 
 .coverage-map__panel ul {
   display: grid;
+  min-height: 0;
+  flex: 1;
+  align-content: start;
   gap: 9px;
   margin: 0;
-  padding: 0;
+  padding: 0 10px 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--cyan-300) rgb(255 255 255 / 8%);
+  scrollbar-width: thin;
   list-style: none;
+}
+
+.coverage-map__panel ul::-webkit-scrollbar {
+  width: 7px;
+}
+
+.coverage-map__panel ul::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgb(255 255 255 / 8%);
+}
+
+.coverage-map__panel ul::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--cyan-300);
 }
 
 .coverage-map__panel li {
@@ -1884,7 +1908,8 @@ main {
 }
 
 .coverage-map__panel-note {
-  margin: 24px 0 0;
+  flex: 0 0 auto;
+  margin: 14px 0 0;
   color: #7f9bab;
   font-size: 0.72rem;
   line-height: 1.45;
@@ -1982,6 +2007,7 @@ main {
   }
 
   .coverage-map__panel {
+    height: 290px;
     min-height: 0;
   }
 
