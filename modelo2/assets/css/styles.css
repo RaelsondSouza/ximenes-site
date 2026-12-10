@@ -1612,10 +1612,7 @@ h3 {
   }
 }
 
-/* ==========================================================
-   VERSÃO OBJETIVA — quatro blocos visuais
-   1. apresentação, 2. serviços, 3. mapa, 4. rodapé.
-   ========================================================== */
+/* Ordem visual das seções ativas. */
 [hidden] {
   display: none !important;
 }
@@ -1626,8 +1623,10 @@ main {
 }
 
 .hero { order: 1; }
-.services { order: 2; }
-.coverage { order: 3; }
+.coverage { order: 2; }
+.services { order: 3; }
+.solutions { order: 4; }
+.contact { order: 5; }
 
 .hero {
   min-height: 820px;
