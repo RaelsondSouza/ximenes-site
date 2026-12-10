@@ -11,6 +11,9 @@
   --cyan-500: #27b4e8;
   --cyan-400: #4bc2ea;
   --cyan-300: #63d2f3;
+  --orange-500: #f28a2e;
+  --orange-400: #f5a34f;
+  --orange-300: #ffb45f;
   --ice-100: #f5f9fb;
   --white: #ffffff;
   --ink: #102231;
@@ -294,8 +297,28 @@ h3 {
   color: var(--cyan-300);
 }
 
+.main-navigation .nav-client {
+  padding: 10px 16px;
+  border: 1px solid rgb(245 163 79 / 75%);
+  border-radius: var(--radius-sm);
+  color: var(--white);
+  background: rgb(245 163 79 / 10%);
+}
+
+.main-navigation .nav-client:hover {
+  color: var(--navy-950);
+  background: var(--orange-400);
+}
+
 .header-contact {
   min-width: 190px;
+  background: var(--orange-500);
+  box-shadow: 0 10px 26px rgb(242 138 46 / 20%);
+}
+
+.header-contact:hover {
+  background: var(--orange-300);
+  box-shadow: 0 14px 32px rgb(242 138 46 / 30%);
 }
 
 .menu-button {
@@ -1336,8 +1359,12 @@ h3 {
 
 /* Tablets */
 @media (max-width: 1050px) {
+  .header-layout {
+    gap: 20px;
+  }
+
   .main-navigation {
-    gap: 24px;
+    gap: 14px;
   }
 
   .hero__layout {
@@ -1418,6 +1445,12 @@ h3 {
   .main-navigation a {
     padding-block: 14px;
     border-bottom: 1px solid rgb(255 255 255 / 8%);
+  }
+
+  .main-navigation .nav-client {
+    margin-top: 10px;
+    padding-inline: 16px;
+    text-align: center;
   }
 
   .header-contact {
