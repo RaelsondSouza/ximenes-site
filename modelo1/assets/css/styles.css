@@ -1718,14 +1718,12 @@ main {
 }
 
 .coverage {
-  color: var(--white);
-  background:
-    radial-gradient(circle at 12% 18%, rgb(39 180 232 / 16%), transparent 30rem),
-    linear-gradient(145deg, var(--navy-900), #0a3044);
+  color: var(--ink);
+  background: var(--white);
 }
 
 .coverage .section-description {
-  color: #bdd0dc;
+  color: var(--muted);
 }
 
 .coverage__layout {
@@ -1741,12 +1739,12 @@ main {
 }
 
 .coverage__notice {
-  border-color: rgb(99 210 243 / 18%);
-  background: rgb(255 255 255 / 6%);
+  border-color: rgb(39 180 232 / 22%);
+  background: var(--ice-100);
 }
 
 .coverage__notice p {
-  color: #abc1ce;
+  color: var(--muted);
 }
 
 .coverage-map {
@@ -1941,9 +1939,8 @@ main {
 }
 
 .theme-editorial .coverage {
-  background:
-    radial-gradient(circle at 12% 18%, rgb(242 138 46 / 13%), transparent 30rem),
-    linear-gradient(145deg, #091923, #17232b);
+  color: var(--ink);
+  background: var(--white);
 }
 
 @media (max-width: 1050px) {
