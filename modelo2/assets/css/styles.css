@@ -769,6 +769,14 @@ h3 {
 }
 
 @media (max-width: 1050px) {
+  .header-layout {
+    gap: 20px;
+  }
+
+  .main-navigation {
+    gap: 14px;
+  }
+
   .coverage__layout {
     grid-template-columns: minmax(0, 0.72fr) minmax(460px, 1.28fr);
     gap: 40px;
@@ -1861,6 +1869,7 @@ main {
 
 .theme-editorial .hero__background {
   background:
+    url("../images/hero-background-animated.svg") center top / cover no-repeat,
     radial-gradient(circle at 72% 25%, rgb(242 138 46 / 30%), transparent 22rem),
     linear-gradient(120deg, transparent 52%, rgb(242 138 46 / 15%));
 }
@@ -1868,6 +1877,19 @@ main {
 .theme-editorial .hero__content {
   position: relative;
   z-index: 3;
+}
+
+.theme-editorial .main-navigation .nav-client {
+  padding: 10px 16px;
+  border: 1px solid rgb(245 163 79 / 78%);
+  border-radius: var(--radius-sm);
+  color: var(--white);
+  background: rgb(245 163 79 / 10%);
+}
+
+.theme-editorial .main-navigation .nav-client:hover {
+  color: var(--navy-950);
+  background: var(--cyan-400);
 }
 
 .theme-editorial .hero h1 strong {
@@ -1902,6 +1924,12 @@ main {
 }
 
 @media (max-width: 900px) {
+  .theme-editorial .main-navigation .nav-client {
+    margin-top: 10px;
+    padding-inline: 16px;
+    text-align: center;
+  }
+
   .hero,
   .hero__layout,
   .theme-editorial .hero,
