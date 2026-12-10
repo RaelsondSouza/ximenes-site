@@ -2192,3 +2192,11 @@ main {
     margin-top: 18px;
   }
 }
+
+
+/* Compensa visualmente a área ocupada pelo cabeçalho no desktop. */
+@media (min-width: 901px) {
+  .hero__content {
+    translate: 0 clamp(28px, 4vh, 40px);
+  }
+}
