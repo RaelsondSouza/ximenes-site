@@ -152,6 +152,19 @@ statePaths.forEach((path) => {
 
 selectState("DF");
 
+// Demonstração do formulário: valida os campos sem transmitir ou armazenar dados.
+const demoForm = document.querySelector("[data-demo-form]");
+
+demoForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!demoForm.reportValidity()) return;
+
+  const status = demoForm.querySelector("[data-demo-form-status]");
+  if (status) {
+    status.textContent = "Demonstração concluída. O envio será ativado na hospedagem definitiva.";
+  }
+});
+
 document.querySelectorAll("[data-current-year]").forEach((item) => {
   item.textContent = String(new Date().getFullYear());
 });
