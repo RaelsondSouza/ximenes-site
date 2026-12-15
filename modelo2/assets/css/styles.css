@@ -269,12 +269,28 @@ h3 {
 }
 
 .brand {
+  position: relative;
+  display: block;
   width: 186px;
   flex: 0 0 186px;
 }
 
+.brand::after {
+  position: absolute;
+  inset: 0;
+  background: url("../images/ximenes-logo.png") center / 100% 100% no-repeat;
+  clip-path: inset(70% 0 0);
+  content: "";
+  filter:
+    drop-shadow(0.4px 0 0 #fff)
+    drop-shadow(-0.4px 0 0 #fff)
+    drop-shadow(0 0.25px 0 #fff);
+  pointer-events: none;
+}
+
 .brand img,
 .footer-logo {
+  display: block;
   width: 100%;
   height: auto;
 }
