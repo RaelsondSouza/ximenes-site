@@ -2501,3 +2501,8 @@ height: auto;
   }
 }
 
+
+/* Ajuste do subtítulo principal do hero */
+.hero .eyebrow {
+  font-size: clamp(0.875rem, 0.9vw, 0.95rem);
+}
