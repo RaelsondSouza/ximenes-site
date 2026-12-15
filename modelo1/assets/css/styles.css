@@ -2391,6 +2391,7 @@ main {
 
 .privacy-header img {
   width: 190px;
+height: auto;
 }
 
 .privacy-header a:not(.button) {
