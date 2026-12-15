@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self' https://wa.me; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; media-src 'self'; worker-src 'none'">
   <title>Ximenes Consultoria Telecom — Modelo 1</title>
   <link rel="preload" href="assets/images/hero-network-city-optimized.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261210-city-list-scroll-v2">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261215-reviews-privacy">
   <script src="assets/js/main.js?v=20261210-official-coverage" defer></script>
 </head>
 <body>
@@ -290,6 +290,38 @@
       </div>
     </section>
 
+    <section class="section testimonials" id="avaliacoes" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-heading section-heading--center" data-reveal>
+          <p class="eyebrow">Experiência de atendimento</p>
+          <h2 id="testimonials-title">A confiança de quem precisa operar com segurança.</h2>
+          <p class="section-description">Um espaço para apresentar a percepção dos clientes sobre a consultoria e o acompanhamento regulatório.</p>
+        </div>
+
+        <div class="testimonial-grid" aria-label="Exemplos ilustrativos de avaliações de clientes">
+          <article class="testimonial-card" data-reveal>
+            <div class="testimonial-card__stars" aria-label="Avaliação ilustrativa: cinco de cinco estrelas">★★★★★</div>
+            <blockquote>“Recebemos orientação clara em cada etapa da regularização e passamos a acompanhar as obrigações com muito mais segurança.”</blockquote>
+            <footer><strong>Provedor regional</strong><span>Regularização e outorga SCM</span></footer>
+          </article>
+
+          <article class="testimonial-card testimonial-card--featured" data-reveal data-delay="80">
+            <div class="testimonial-card__stars" aria-label="Avaliação ilustrativa: cinco de cinco estrelas">★★★★★</div>
+            <blockquote>“O suporte próximo tornou a rotina regulatória mais organizada e trouxe agilidade para as decisões da empresa.”</blockquote>
+            <footer><strong>Empresa de telecomunicações</strong><span>Acompanhamento regulatório</span></footer>
+          </article>
+
+          <article class="testimonial-card" data-reveal data-delay="160">
+            <div class="testimonial-card__stars" aria-label="Avaliação ilustrativa: cinco de cinco estrelas">★★★★★</div>
+            <blockquote>“A equipe traduziu as exigências da ANATEL em um plano de ação objetivo, com acompanhamento em toda a operação.”</blockquote>
+            <footer><strong>Operação de telefonia móvel</strong><span>Consultoria SMP / MVNO</span></footer>
+          </article>
+        </div>
+
+        <p class="testimonials__disclaimer">Conteúdo ilustrativo para validação do layout. Substituir por depoimentos reais somente após autorização expressa dos clientes.</p>
+      </div>
+    </section>
+
     <section class="section contact" id="contato" aria-labelledby="contact-title">
       <div class="container contact__layout">
         <div class="contact__content" data-reveal>
@@ -340,8 +372,13 @@
             <textarea name="mensagem" rows="5" maxlength="1500" required placeholder="Conte brevemente como a Ximenes pode ajudar sua operação."></textarea>
           </label>
 
+          <label class="privacy-consent">
+            <input name="privacidade" type="checkbox" required>
+            <span>Li e concordo com a <a href="politica-de-privacidade.html">Política de Privacidade e LGPD</a>.</span>
+          </label>
+
           <button class="button button--dark button--full" type="submit">Enviar mensagem</button>
-          <p class="contact-form__privacy">Formulário demonstrativo: nenhum dado é enviado ou armazenado.</p>
+          <p class="contact-form__privacy">Formulário demonstrativo: nenhum dado é enviado ou armazenado nesta versão.</p>
           <p class="contact-form__status" role="status" aria-live="polite" data-demo-form-status></p>
         </form>
 
@@ -360,6 +397,11 @@
         <a href="mailto:bueno.ximenes.consultores@hotmail.com">bueno.ximenes.consultores@hotmail.com</a>
         <a href="tel:+5561981590757">(61) 98159-0757</a>
       </address>
+      <nav class="footer-legal" aria-label="Privacidade e informações legais">
+        <strong>Privacidade</strong>
+        <a href="politica-de-privacidade.html">Política de Privacidade e LGPD</a>
+        <a href="#avaliacoes">Avaliações de clientes</a>
+      </nav>
     </div>
     <div class="container footer-bottom">
       <span>© <span data-current-year></span> Ximenes Consultores. Conteúdo institucional.</span>
@@ -368,3 +410,4 @@
   </footer>
 </body>
 </html>
+
