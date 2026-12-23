@@ -330,6 +330,7 @@ h3 {
 
 .header-contact {
   min-width: 190px;
+  background: var(--cyan-400);
 }
 
 .menu-button {

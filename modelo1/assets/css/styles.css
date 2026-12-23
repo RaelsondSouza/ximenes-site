@@ -343,7 +343,7 @@ h3 {
 
 .header-contact {
   min-width: 190px;
-  background: var(--orange-500);
+  background: var(--orange-400);
   box-shadow: 0 10px 26px rgb(242 138 46 / 20%);
 }
 
