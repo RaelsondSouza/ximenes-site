@@ -529,6 +529,14 @@ h3 {
   color: var(--muted);
 }
 
+.coverage__content .coverage__invitation {
+  margin-top: 18px;
+}
+
+.coverage__invitation strong {
+  color: var(--ink);
+}
+
 .coverage__notice {
   display: flex;
   align-items: flex-start;
