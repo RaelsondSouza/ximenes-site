@@ -309,6 +309,21 @@ h3 {
   transition: color var(--transition);
 }
 
+.main-navigation .nav-client {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.nav-client__icon {
+  display: block;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+}
+
 .main-navigation a:hover {
   color: var(--cyan-300);
 }
