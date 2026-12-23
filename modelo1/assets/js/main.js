@@ -96,6 +96,37 @@ const cityList = document.querySelector("[data-map-cities]");
 const stateDotsLayer = document.querySelector(".coverage-map__state-dots");
 const svgNamespace = "http://www.w3.org/2000/svg";
 
+// Centros internos calculados a partir do contorno de cada estado no SVG.
+const stateDotCenters = {
+  AC: [83.2, 196.9],
+  AL: [444, 208.8],
+  AM: [148, 148.6],
+  AP: [281.3, 88.3],
+  BA: [389, 238.2],
+  CE: [411, 158.6],
+  DF: [325.2, 273.8],
+  ES: [402.8, 312.4],
+  GO: [306, 276.6],
+  MA: [351.4, 158.6],
+  MG: [357.9, 302.7],
+  MS: [251.2, 322.8],
+  MT: [239.9, 243.3],
+  PA: [269.7, 146.8],
+  PB: [448, 181.3],
+  PE: [409.7, 190.7],
+  PI: [376.9, 185.5],
+  PR: [285.1, 369.2],
+  RJ: [380.7, 345],
+  RN: [442.5, 165.9],
+  RO: [167.1, 221.3],
+  RR: [182.4, 81.4],
+  RS: [267.1, 423.7],
+  SC: [297.1, 397.3],
+  SE: [435, 217.8],
+  SP: [315.2, 343.6],
+  TO: [319.4, 213.2]
+};
+
 const selectState = (stateCode) => {
   const coverage = coverageByState[stateCode];
   if (!coverage || !stateTitle || !cityList) return;
@@ -130,12 +161,12 @@ statePaths.forEach((path) => {
   path.setAttribute("aria-pressed", "false");
 
   if (stateDotsLayer) {
-    const bounds = path.getBBox();
+    const [cx, cy] = stateDotCenters[stateCode];
     const dot = document.createElementNS(svgNamespace, "circle");
     dot.classList.add("coverage-map__state-dot");
     dot.setAttribute("data-state-dot", stateCode);
-    dot.setAttribute("cx", String(bounds.x + bounds.width / 2));
-    dot.setAttribute("cy", String(bounds.y + bounds.height / 2));
+    dot.setAttribute("cx", String(cx));
+    dot.setAttribute("cy", String(cy));
     dot.setAttribute("r", stateCode === "DF" ? "3.2" : "4.6");
     stateDotsLayer.append(dot);
   }
